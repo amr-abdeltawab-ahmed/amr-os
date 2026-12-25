@@ -14,7 +14,7 @@
 - **Made for phones too.** A home screen and a dock take the place of the desktop.
 - **A simple view.** One switch away, at `/simple/`: everything on a single plain page that prints well and needs no JavaScript.
 - **Accessible.** Keyboard control, visible focus, and reduced motion are supported.
-- **Static.** No server, no tracking, and no requests to other sites.
+- **Static.** No server, no cookies, and no requests to other sites. Only the copy hosted on Vercel counts visits and measures page speed, with Vercel Web Analytics and Speed Insights; your own build does not.
 
 ![The Projects app, with the featured projects](.github/images/projects.webp)
 

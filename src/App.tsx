@@ -1,3 +1,5 @@
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { MotionConfig } from 'motion/react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import BootScreen from './components/os/BootScreen'
@@ -55,6 +57,13 @@ export default function App() {
         {mode === 'mobile' ? <MobileShell /> : <Desktop tablet={mode === 'tablet'} />}
         <Toasts />
         <BootScreen />
+        {/* These scripts exist only on Vercel, which sets this variable during its builds. */}
+        {import.meta.env.VITE_VERCEL_ENV === 'production' && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </div>
     </MotionConfig>
   )
