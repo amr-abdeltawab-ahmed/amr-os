@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+.env
+.idea/
+.vscode/
+.DS_Store
+*:Zone.Identifier
+/design-src/

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{name}}, {{title}}</title>
+    <meta name="description" content="{{intro}}" />
+    <meta property="og:title" content="{{name}}, {{title}}" />
+    <meta property="og:description" content="{{intro}}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="os grain min-h-dvh bg-paper font-sans text-base text-ink" data-theme="light">
+      <script>
+        // Same theme as the desktop. Without JavaScript the page is light.
+        try {
+          document.currentScript.parentElement.dataset.theme =
+            JSON.parse(localStorage.getItem('amros-preferences')).state.theme === 'dark' ? 'dark' : 'light'
+        } catch {}
+      </script>
+      {{simple}}
+      <a href="/" class="group relative mt-6 block h-44 overflow-hidden border-t-2 border-line print:hidden">
+        <img src="/src/assets/wallpapers/dusk.png" alt="" class="strip size-full object-cover object-[50%_88%]" />
+        <span class="absolute inset-0 grid place-items-center"><span class="key">Open the desktop version</span></span>
+      </a>
+    </div>
+    <script type="module" src="/src/simple/main.ts"></script>
+  </body>
+</html>

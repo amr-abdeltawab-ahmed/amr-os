@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+/* Reference material, never a source of classes. */
+@source not '../design-src';
+
+/* ---------------------------------------------------------------- tokens */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-tray: var(--tray);
+  --color-inset: var(--inset);
+  --color-key: var(--key);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-accent: var(--accent);
+  --color-on-accent: #fbf1dc;
+  --color-lavender: var(--lavender);
+  --color-gold: #ebb54e;
+  --color-gold-ink: var(--gold-ink);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-on-gold: #231d2b;
+  --color-brass: #c98a2b;
+  /* Terminal and GitHub: dark in both themes. */
+  --color-screen: #211b2a;
+  --color-screen-ink: #f5ead3;
+  --color-screen-soft: #c9bac0;
+  --color-screen-hair: #5b4d66;
+  --font-serif: 'Newsreader Variable', Newsreader, Georgia, serif;
+  --font-sans: 'Fira Sans', 'Segoe UI', sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, Menlo, monospace;
+  /* The whole type scale. text-xs is only for the dock and the badge. */
+  --text-caption: 14px;
+  --text-ui: 15px;
+  --text-lead: 17px;
+  --text-subhead: 21px;
+  --text-head: 28px;
+  --text-title: 36px;
+  --text-display: 48px;
+  --shadow-window: 0 0 0 1px var(--ring), 7px 9px 0 -1px var(--drop), 0 22px 44px -14px var(--drop);
+  --shadow-key: 0 2.5px 0 var(--line);
+  --shadow-plate: 2px 3px 0 var(--drop);
+}
+
+.os {
+  --paper: #fbf1dc;
+  --tray: #f3e4c6;
+  --inset: #ead7b2;
+  --key: #fbf1dc;
+  --ink: #231d2b;
+  --soft: #5a4e5e;
+  --line: #231d2b;
+  --hair: #cdb68f;
+  --lavender: #ddd0e4;
+  --gold-ink: #7f5207;
+  --danger: #9b2f1f;
+  --success: #2f6238;
+  --drop: rgb(35 29 43 / 0.3);
+  --ring: transparent;
+  --cut: #cbbad6;
+  /* Plum. The desktop replaces it with the visitor's choice. */
+  --accent: #4f3a72;
+  color-scheme: light;
+}
+.os[data-theme='dark'] {
+  --paper: #2a2330;
+  --tray: #342b3d;
+  --inset: #43384e;
+  --key: #4a3e56;
+  --ink: #f5ead3;
+  --soft: #c9bac0;
+  --line: #0e0b12;
+  --hair: #5b4d66;
+  --lavender: #4d4060;
+  --gold-ink: #ebb54e;
+  --danger: #f3a08d;
+  --success: #a5d3a0;
+  --drop: rgb(8 6 11 / 0.55);
+  --ring: #5b4d66;
+  color-scheme: dark;
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { margin: 0; }
+  body:has(> #root) { overflow: hidden; }
+  button { cursor: pointer; }
+  .os ::selection { background: var(--color-gold); color: #231d2b; }
+}
+
+/* ------------------------------------------------------------ components */
+@layer components {
+  /* Fine paper grain, shared by every window surface. */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  }
+  .wallpaper { background-size: cover; background-position: 50% 100%; image-rendering: pixelated; }
+  .key {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border-2 border-line bg-key px-4 py-1.5 text-ui font-medium text-ink no-underline shadow-key transition-[transform,box-shadow,background-color] duration-100;
+  }
+  .key:hover { background: color-mix(in oklab, var(--key) 88%, var(--ink)); }
+  .key:active { transform: translateY(2px); box-shadow: 0 0.5px 0 var(--line); }
+  /* A piece of type. Same press as a key. */
+  .sort {
+    @apply min-h-9 rounded border-2 border-line bg-paper px-2.5 font-serif text-lead font-semibold text-ink shadow-key transition-[transform,box-shadow,background-color] duration-100;
+  }
+  .sort:hover { @apply bg-inset; }
+  .sort:active { transform: translateY(2px); box-shadow: 0 0.5px 0 var(--line); }
+  /* Gold always means "this one is picked". */
+  .picked, .picked:hover { @apply bg-gold text-on-gold; }
+  .key-primary { @apply bg-accent text-on-accent; }
+  .key-primary:hover { background: color-mix(in oklab, var(--accent) 86%, white); }
+  .key:disabled { @apply cursor-not-allowed opacity-55; }
+  .field {
+    @apply w-full rounded-md border-2 border-line bg-paper px-3 py-2 text-base text-ink placeholder:text-soft;
+    box-shadow: inset 2px 2px 0 var(--inset);
+  }
+  .os[data-theme='dark'] .field { border-color: #95849f; }
+  .os .field[aria-invalid='true'] { border-color: var(--danger); }
+  /* Icons are drawn in dark ink: on dark surfaces they get a cut-out edge. */
+  .icon-lift, .os[data-theme='dark'] .icon-panel, .os[data-wall='dark'] .icon-wall {
+    filter: drop-shadow(1px 0 0 var(--cut)) drop-shadow(-1px 0 0 var(--cut)) drop-shadow(0 1px 0 var(--cut)) drop-shadow(0 -1px 0 var(--cut));
+  }
+  .switch { @apply inline-flex shrink-0 rounded-md border-2 border-line bg-inset p-0.5; }
+  .switch a { @apply grid min-h-8 flex-1 place-items-center rounded px-3 text-ui font-medium text-ink no-underline transition-colors; }
+  .switch a:hover { @apply bg-paper; }
+  .switch a[aria-current], .switch a[aria-current]:hover { @apply bg-gold text-on-gold; }
+  .strip { image-rendering: pixelated; }
+  .tag { @apply inline-block rounded border border-hair bg-tray px-2 py-0.5 text-caption text-ink; }
+  .link { @apply text-ink underline decoration-gold decoration-2 underline-offset-4; }
+  .link:hover { @apply decoration-ink; }
+  .headline { @apply font-serif font-bold italic leading-[1.02] tracking-[-0.02em] text-balance; }
+  .scroll { scrollbar-width: thin; scrollbar-color: var(--hair) transparent; }
+  .wordmark { @apply font-serif italic; font-weight: 780; letter-spacing: -0.045em; line-height: 0.86; text-shadow: 0.022em 0.026em 0 var(--color-gold); }
+}
+
+/* Gold between two ink lines, so focus shows on paper, plum and wallpaper alike.
+   Unlayered: it has to win over the shadow a control already has. */
+.os :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.os :is(a, button):focus-visible { box-shadow: 0 0 0 6.5px #231d2b; }
+.os .field:focus-visible { outline-offset: 0; }
+
+@media (pointer: coarse) {
+  .key, .sort, .switch a { min-height: 44px; }
+}
+
+.calm *, .calm *::before { transition-duration: 0s !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .os *, .os *::before { transition-duration: 0s !important; animation: none !important; }
+}
+
+/* Printing the plain page: ink on white, whatever the theme. */
+@media print {
+  .os, .os[data-theme='dark'] { --paper: #fff; --ink: #000; --soft: #444; --line: #000; background-image: none; }
+}
