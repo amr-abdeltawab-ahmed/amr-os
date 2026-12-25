@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { MotionConfig } from 'motion/react'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import BootScreen from './components/os/BootScreen'
@@ -55,6 +56,7 @@ export default function App() {
         {mode === 'mobile' ? <MobileShell /> : <Desktop tablet={mode === 'tablet'} />}
         <Toasts />
         <BootScreen />
+        <SpeedInsights />
       </div>
     </MotionConfig>
   )
