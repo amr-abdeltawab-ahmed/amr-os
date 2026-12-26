@@ -10,16 +10,18 @@ export const portfolio: Portfolio = {
   /* ---------------------------------------------------------------- site */
   site: {
     name: 'AmrOS',
-    pageTitle: 'AmrOS | Amr Abd-Eltawab, Software Developer',
+    url: 'https://www.amrabdeltawab.com',
+    pageTitle: 'AmrOS | Amr Abdeltawab, Software Developer',
     description:
-      'AmrOS is the portfolio of Amr Abd-Eltawab, a software developer in Cairo, Egypt, presented as a small interactive operating system.',
+      'AmrOS is the portfolio of Amr Abdeltawab, a software developer in Cairo, Egypt, presented as a small interactive operating system.',
     ogDescription: 'A portfolio you open instead of scroll.',
+    ogImageAlt: 'The AmrOS desktop: the masthead over the Nile and the pyramids, with the About window open',
     welcome: { title: 'Welcome to AmrOS!', text: 'Explore my work, experience, and more.' },
   },
 
   /* ------------------------------------------------------------- profile */
   profile: {
-    name: 'Amr Abd-Eltawab',
+    name: 'Amr Abdeltawab',
     title: 'Software Developer',
     tagline: ['Backend', 'Product-Minded Engineering', 'Building Useful Software'],
     location: 'Cairo, Egypt',
@@ -522,7 +524,7 @@ export const portfolio: Portfolio = {
   skillGroups: [
     { name: 'Languages', skills: ['Python', 'PHP', 'Golang', 'TypeScript', 'JavaScript', 'SQL', 'Java', 'C/C++', 'Rust'] },
     { name: 'Backend', skills: ['Laravel', 'Django', 'Django REST Framework', 'FastAPI', 'Magento', 'axum'] },
-    { name: 'Frontend', skills: ['React', 'TanStack Query', 'Blade', 'Tailwind CSS', 'Bootstrap', 'jQuery', 'AJAX', 'HTML', 'CSS'] },
+    { name: 'Frontend', skills: ['React', 'Next.js', 'TanStack Query', 'Blade', 'Tailwind CSS', 'Bootstrap', 'jQuery', 'AJAX', 'HTML', 'CSS'] },
     { name: 'Databases', skills: ['PostgreSQL', 'PostGIS', 'TimescaleDB', 'MySQL', 'Redis', 'SQL Server', 'MongoDB'] },
     { name: 'Tools and testing', skills: ['AWS', 'Docker', 'GitHub Actions', 'Git', 'Selenium', 'Playwright', 'PHPUnit'] },
     { name: 'Architecture', skills: ['RESTful APIs', 'OpenAPI', 'MVC', 'Modular Architecture', 'Service-Repository Pattern'] },

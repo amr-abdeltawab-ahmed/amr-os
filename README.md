@@ -1,6 +1,10 @@
 # AmrOS
 
-**The portfolio of Amr Abd-Eltawab, built as a small desktop operating system.** Open windows, drag them around, type in the terminal, and read about my work in front of a pixel-art Nile.
+**The portfolio of Amr Abdeltawab, built as a small desktop operating system.** Open windows, drag them around, type in the terminal, and read about my work in front of a pixel-art Nile.
+
+**[Live demo: www.amrabdeltawab.com](https://www.amrabdeltawab.com)**
+
+My other portfolio is [Maktabi](https://office.amrabdeltawab.com), a virtual office you can walk through.
 
 ![The desktop: the AmrOS masthead over the Nile and the pyramids, with the About window open](.github/images/desktop.webp)
 
@@ -60,6 +64,10 @@ npm run preview    # serves the production build
 ```
 
 ## Deploy
+
+### Vercel
+
+The live site runs here. Import the repository in Vercel, with build command `npm run build` and output directory `dist`.
 
 ### Oracle Cloud VPS (Docker)
 

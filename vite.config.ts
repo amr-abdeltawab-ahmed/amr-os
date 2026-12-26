@@ -11,9 +11,11 @@ function content(): Plugin {
   const { site, profile, resume } = portfolio
   const values: Record<string, string> = {
     siteName: site.name,
+    siteUrl: site.url,
     pageTitle: site.pageTitle,
     description: site.description,
     ogDescription: site.ogDescription,
+    ogImageAlt: site.ogImageAlt,
     name: profile.name,
     title: profile.title,
     intro: profile.intro,
