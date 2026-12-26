@@ -6,10 +6,14 @@
 interface Site {
   /** Name of the "operating system". */
   name: string
+  /** Address of the live site, without a slash at the end. Link previews need it. */
+  url: string
   /** Browser tab title. */
   pageTitle: string
   description: string
   ogDescription: string
+  /** Describes public/og.jpg, the picture in link previews. */
+  ogImageAlt: string
   /** First notification of a visit. */
   welcome: { title: string; text: string }
 }
